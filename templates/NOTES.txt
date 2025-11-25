@@ -1,0 +1,3 @@
+Selamat, kita sudah berhasil menginstall menggunakan Helm Chart
+untuk mengakses network silahkan gunakan URI berikut ini:
+{{ .Release.Name }}.{{ .Release.Namespace }}:{{ .Values.service.port }}
