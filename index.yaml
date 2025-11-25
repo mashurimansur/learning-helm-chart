@@ -1,0 +1,14 @@
+apiVersion: v1
+entries:
+  learning-helm-chart:
+  - apiVersion: v2
+    created: "2025-11-25T13:52:32.170581+07:00"
+    description: A Helm chart for Kubernetes
+    digest: 6e59a78121be2c136a64cd2e6c23e5f2b91f13215cc5b9c8a18c32591fe715cc
+    icon: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLjjCqpT9yFoRs4odDSt__6-0MDmq7q-VvmA&s
+    name: learning-helm-chart
+    type: application
+    urls:
+    - learning-helm-chart-0.1.0.tgz
+    version: 0.1.0
+generated: "2025-11-25T13:52:32.169681+07:00"

@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Helm Chart - Dokumentasi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+        
+        .subsection {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .subsection h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .feature-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .command-box {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .command-box:hover {
+            background: #3d3d3d;
+        }
+        
+        .command-box .copy-btn {
+            float: right;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8em;
+            margin-top: -5px;
+            transition: background 0.3s ease;
+        }
+        
+        .command-box .copy-btn:hover {
+            background: #764ba2;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        .note.warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+        
+        .note.success {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+            padding: 0;
+        }
+        
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        .step-list li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .command-box .copy-btn {
+                float: none;
+                display: block;
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📦 Learning Helm Chart</h1>
+            <p>Dokumentasi lengkap cara menggunakan Helm Chart untuk deployment Kubernetes</p>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <!-- Overview Section -->
+            <div class="section">
+                <h2 class="section-title">🎯 Sekilas Chart</h2>
+                <div class="subsection">
+                    <p>
+                        <strong>Learning Helm Chart</strong> adalah sebuah Helm chart yang dirancang untuk menyederhanakan deployment aplikasi di Kubernetes.
+                        Chart ini menyediakan template lengkap dengan konfigurasi resource, environment variables, dan best practices Kubernetes.
+                    </p>
+                    <div class="feature-grid" style="margin-top: 20px;">
+                        <div class="feature-card">
+                            <div class="icon">⚙️</div>
+                            <h4>Configurable</h4>
+                            <p>Mudah dikonfigurasi melalui <code>values.yaml</code></p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">🚀</div>
+                            <h4>Production Ready</h4>
+                            <p>Resource limits dan health checks</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">📊</div>
+                            <h4>Auto-scaling</h4>
+                            <p>Mendukung HPA untuk auto scaling</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">🔧</div>
+                            <h4>Flexible</h4>
+                            <p>Init containers dan volumes support</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Requirements Section -->
+            <div class="section">
+                <h2 class="section-title">📋 Persyaratan</h2>
+                <div class="subsection">
+                    <ul style="list-style-position: inside; margin-left: 20px;">
+                        <li>Kubernetes cluster (v1.20+)</li>
+                        <li>Helm 3.x atau lebih baru</li>
+                        <li>kubectl CLI terinstall</li>
+                        <li>Akses ke cluster untuk deploy</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Installation Section -->
+            <div class="section">
+                <h2 class="section-title">📥 Instalasi</h2>
+                
+                <div class="subsection">
+                    <h3>0. Menambahkan Repository (Opsional)</h3>
+                    <p>Jika chart di-host di GitHub Pages, Anda bisa menambahkannya sebagai Helm repository:</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm repo add myrepo http://mashurimansur.github.io/learning-helm-chart</span>
+                    </div>
+                    <p style="margin-top: 10px;">Kemudian update repository list:</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm repo update</span>
+                    </div>
+                    <p style="margin-top: 10px;">Cari chart di repository:</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm search repo myrepo</span>
+                    </div>
+                    <p style="margin-top: 10px;">Kemudian install dari repository:</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm install my-release myrepo/learning-helm-chart --namespace default</span>
+                    </div>
+                    <div class="note success">
+                        ✅ <strong>Tip:</strong> Dengan cara ini, Anda bisa share chart ke team atau public tanpa perlu clone repository.
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>1. Dari Local Directory</h3>
+                    <p>Jika chart ada di direktori lokal:</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm install my-release . --namespace default</span>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>2. Dengan Custom Values</h3>
+                    <p>Override nilai default dengan file atau flag:</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm install my-release . -f custom-values.yaml</span>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>3. Dengan Environment Variables</h3>
+                    <p>Setel environment variables saat install:</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm install my-release . --set env.MY_VAR=myvalue</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Configuration Section -->
+            <div class="section">
+                <h2 class="section-title">⚙️ Konfigurasi</h2>
+                
+                <div class="subsection">
+                    <h3>Parameter Utama</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Deskripsi</th>
+                                    <th>Default</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>replicaCount</code></td>
+                                    <td>Jumlah pod replicas</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td><code>image.repository</code></td>
+                                    <td>Docker image repository</td>
+                                    <td>nginx</td>
+                                </tr>
+                                <tr>
+                                    <td><code>image.tag</code></td>
+                                    <td>Docker image tag</td>
+                                    <td>latest</td>
+                                </tr>
+                                <tr>
+                                    <td><code>service.port</code></td>
+                                    <td>Service port</td>
+                                    <td>80</td>
+                                </tr>
+                                <tr>
+                                    <td><code>resources.requests</code></td>
+                                    <td>Resource requests (CPU/Memory)</td>
+                                    <td>100m/128Mi</td>
+                                </tr>
+                                <tr>
+                                    <td><code>resources.limits</code></td>
+                                    <td>Resource limits (CPU/Memory)</td>
+                                    <td>100m/128Mi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Contoh Custom Values</h3>
+                    <p>Buat file <code>custom-values.yaml</code>:</p>
+                    <pre>replicaCount: 3
+
+image:
+  repository: myapp
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 8080
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+env:
+  ENABLE_CLAUDE_HAIKU: "4.5"
+  DATABASE_URL: "postgres://db:5432"
+  LOG_LEVEL: "info"
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80</pre>
+                </div>
+            </div>
+            
+            <!-- Quick Start Section -->
+            <div class="section">
+                <h2 class="section-title">🚀 Quick Start</h2>
+                <ol class="step-list">
+                    <li>
+                        <strong>Clone atau download chart repository</strong>
+                        <div class="command-box">
+                            <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                            <span class="command">cd /path/to/learning-helm-chart</span>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Validate chart syntax</strong>
+                        <div class="command-box">
+                            <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                            <span class="command">helm lint .</span>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Preview render chart (dry-run)</strong>
+                        <div class="command-box">
+                            <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                            <span class="command">helm template my-release . --values custom-values.yaml</span>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Install chart ke cluster</strong>
+                        <div class="command-box">
+                            <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                            <span class="command">helm install my-release . --values custom-values.yaml</span>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Verifikasi deployment</strong>
+                        <div class="command-box">
+                            <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                            <span class="command">kubectl get pods -l app=my-release</span>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+            
+            <!-- Verification Section -->
+            <div class="section">
+                <h2 class="section-title">✅ Verifikasi Deployment</h2>
+                
+                <div class="subsection">
+                    <h3>Check Status Deployment</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">kubectl describe deployment my-release</span>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Check Pod Status</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">kubectl get pods -l app=my-release -o wide</span>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Check Pod Logs</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">kubectl logs -l app=my-release --tail=100</span>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Verifikasi Environment Variables</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">POD=$(kubectl get pods -l app=my-release -o jsonpath='{.items[0].metadata.name}') && kubectl exec -it $POD -- printenv | grep ENABLE_CLAUDE</span>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Akses Service</h3>
+                    <p><strong>Untuk ClusterIP Service:</strong></p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">kubectl port-forward svc/my-release 8080:80</span>
+                    </div>
+                    <p style="margin-top: 10px;">Kemudian akses: <code>http://localhost:8080</code></p>
+                </div>
+            </div>
+            
+            <!-- Upgrade Section -->
+            <div class="section">
+                <h2 class="section-title">🔄 Update & Upgrade</h2>
+                
+                <div class="subsection">
+                    <h3>Upgrade Chart</h3>
+                    <p>Untuk update konfigurasi tanpa menghapus release:</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm upgrade my-release . --values custom-values.yaml</span>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Upgrade dengan Flag Individual</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm upgrade my-release . --set replicaCount=3 --set image.tag=v2.0</span>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>View Release History</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm history my-release</span>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Rollback ke Versi Sebelumnya</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm rollback my-release 1</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Uninstall Section -->
+            <div class="section">
+                <h2 class="section-title">🗑️ Uninstall</h2>
+                
+                <div class="subsection">
+                    <h3>Hapus Release</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm uninstall my-release</span>
+                    </div>
+                    <div class="note warning">
+                        ⚠️ <strong>Warning:</strong> Ini akan menghapus semua resource yang di-deploy oleh release.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Troubleshooting Section -->
+            <div class="section">
+                <h2 class="section-title">🔧 Troubleshooting</h2>
+                
+                <div class="subsection">
+                    <h3>Pod Tidak Starting</h3>
+                    <pre>kubectl describe pod &lt;pod-name&gt;
+kubectl logs &lt;pod-name&gt;
+kubectl logs &lt;pod-name&gt; -p  # Previous pod logs</pre>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Resource Constraints</h3>
+                    <pre># Cek node resources
+kubectl top nodes
+kubectl top pods -l app=my-release</pre>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Service Tidak Accessible</h3>
+                    <pre># Cek service endpoint
+kubectl get endpoints my-release
+kubectl describe service my-release</pre>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Validate Chart</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                        <span class="command">helm lint . --strict</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Best Practices Section -->
+            <div class="section">
+                <h2 class="section-title">💡 Best Practices</h2>
+                
+                <div class="subsection">
+                    <h3>✓ Do's</h3>
+                    <ul style="list-style-position: inside; margin-left: 20px;">
+                        <li>Selalu gunakan <code>helm lint</code> sebelum deploy</li>
+                        <li>Gunakan semantic versioning untuk chart versions</li>
+                        <li>Definisikan resource requests dan limits</li>
+                        <li>Gunakan health checks (liveness & readiness probes)</li>
+                        <li>Versionakan custom values files di git</li>
+                        <li>Test chart dengan <code>helm template</code> terlebih dahulu</li>
+                        <li>Gunakan namespaces untuk isolasi</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <h3>✗ Don'ts</h3>
+                    <ul style="list-style-position: inside; margin-left: 20px;">
+                        <li>Jangan hardcode nilai sensitif di values.yaml</li>
+                        <li>Jangan lupakan backup sebelum upgrade major version</li>
+                        <li>Jangan deploy dengan image tag "latest" di production</li>
+                        <li>Jangan skip resource limits</li>
+                        <li>Jangan mix Helm dan kubectl apply</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Environment Variables Section -->
+            <div class="section">
+                <h2 class="section-title">🔐 Environment Variables</h2>
+                
+                <div class="subsection">
+                    <h3>Default Environment Variables</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Variable</th>
+                                    <th>Default Value</th>
+                                    <th>Deskripsi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>ENABLE_CLAUDE_HAIKU</code></td>
+                                    <td>4.5</td>
+                                    <td>Enable Claude Haiku for all clients</td>
+                                </tr>
+                                <tr>
+                                    <td><code>HOST_APP_A</code></td>
+                                    <td>aaaaa</td>
+                                    <td>Host app configuration A</td>
+                                </tr>
+                                <tr>
+                                    <td><code>HOST_APP_B</code></td>
+                                    <td>bbbbb</td>
+                                    <td>Host app configuration B</td>
+                                </tr>
+                                <tr>
+                                    <td><code>HOST_APP_C</code></td>
+                                    <td>ccccc</td>
+                                    <td>Host app configuration C</td>
+                                </tr>
+                                <tr>
+                                    <td><code>APP_NAME</code></td>
+                                    <td>{{ .Release.Name }}</td>
+                                    <td>Release name (auto-generated)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Menambah Environment Variables</h3>
+                    <pre>helm install my-release . \
+  --set env.CUSTOM_VAR=value1 \
+  --set env.ANOTHER_VAR=value2 \
+  --set env.DATABASE_HOST=db.example.com</pre>
+                </div>
+            </div>
+            
+            <!-- Useful Links -->
+            <div class="section">
+                <h2 class="section-title">🔗 Resource & Dokumentasi</h2>
+                <div class="subsection">
+                    <ul style="list-style-position: inside; margin-left: 20px;">
+                        <li><a href="https://helm.sh/docs/" target="_blank">📚 Helm Documentation</a></li>
+                        <li><a href="https://kubernetes.io/docs/" target="_blank">📚 Kubernetes Documentation</a></li>
+                        <li><a href="https://helm.sh/docs/chart_best_practices/" target="_blank">🏆 Helm Chart Best Practices</a></li>
+                        <li><a href="https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/" target="_blank">🔍 Kubernetes Health Checks</a></li>
+                        <li><a href="https://kubernetes.io/docs/concepts/policy/resource-quotas/" target="_blank">📊 Kubernetes Resource Quotas</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2025 Learning Helm Chart | Dibuat untuk pembelajaran Helm dan Kubernetes</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Repository: <a href="https://github.com/mashurimansur/learning-helm-chart" target="_blank">github.com/mashurimansur/learning-helm-chart</a>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        function copyToClipboard(button) {
+            const commandSpan = button.parentElement.querySelector('.command');
+            const text = commandSpan.textContent.trim();
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✓ Copied!';
+                button.style.background = '#4caf50';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '#667eea';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                alert('Gagal copy ke clipboard');
+            });
+        }
+    </script>
+</body>
+</html>
